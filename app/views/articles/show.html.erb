@@ -8,10 +8,12 @@
             <p class="article-show__meta">By <%= @article.user&.username || "Unknown author" %></p>
         </div>
 
-        <div class="article-show__actions">
-            <%= link_to "Edit", edit_article_path(@article), class: "button button--soft" %>
-            <%= link_to "Delete", article_path(@article), class: "button button--danger", data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
-        </div>
+        <% if logged_in? && @article.user == current_user %>
+            <div class="article-show__actions">
+                <%= link_to "Edit", edit_article_path(@article), class: "button button--soft" %>
+                <%= link_to "Delete", article_path(@article), class: "button button--danger", data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+            </div>
+        <% end %>
     </div>
 
     <div class="article-body">

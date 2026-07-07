@@ -26,7 +26,9 @@
 
                 <div class="article-card__actions">
                     <%= link_to "View profile", user_path(user), class: "button button--ghost button--small" %>
-                    <%= link_to "Edit profile", edit_user_path(user), class: "button button--soft button--small" %>
+                    <% if logged_in? && user == current_user %>
+                        <%= link_to "Edit profile", edit_user_path(user), class: "button button--soft button--small" %>
+                    <% end %>
                 </div>
             </article>
         <% end %>

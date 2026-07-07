@@ -1,5 +1,10 @@
 <h1 class="text-center mt-4" ><%=@user.username%>'s Profile</h1>
 <%= gravatar_for @user, size:400 %>
+<% if logged_in? && @user == current_user %>
+  <div class="text-center mt-4">
+    <%= link_to "Edit profile", edit_user_path(@user), class: "button button--soft button--small" %>
+  </div>
+<% end %>
 <p></p>
 <%= render 'articles/article' %>
 <%= will_paginate @articles %>

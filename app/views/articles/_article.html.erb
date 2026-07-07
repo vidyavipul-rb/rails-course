@@ -24,8 +24,11 @@
 
                 <div class="article-card__actions">
                     <%= link_to "Read", article_path(article), class: "button button--ghost button--small" %>
-                    <%= link_to "Edit", edit_article_path(article), class: "button button--soft button--small" %>
-                    <%= link_to "Delete", article_path(article), class: "button button--danger button--small", data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+                    <% if logged_in? && article.user == current_user %>
+                        <%= link_to "Edit", edit_article_path(article), class: "button button--soft button--small" %>
+                        <%= link_to "Delete", article_path(article), class: "button button--danger button--small", data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+                    <%end %>
+
                 </div>
             </article>
         <% end %>
