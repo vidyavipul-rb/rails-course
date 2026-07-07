@@ -14,6 +14,9 @@ Rails.application.routes.draw do
   get "signup", to: "users#new"
   resources :users
   resources :articles
+  get "login", to: "sessions#new"
+  post "login", to: "sessions#create"
+  delete "logout", to: "sessions#destroy"
 
   #   Prefix         Verb    URI Pattern                  Controller#Action
   # articles       GET     /articles                    articles#index
